@@ -17,7 +17,7 @@ Trabalho de faculdade (Projeto N2, disciplina de Sistemas Operacionais): um jogo
 
 ## Visual
 - Inspirado no Horsey Game (Steam): 2D chapado, cores fortes, pixel art simples, fonte pixelada (Press Start 2P ou Silkscreen), cavalos com nomes.
-- Resolução interna 480x270, ampliada sem suavização (SCALE = 3, janela 1440x810).
+- Resolução interna 480x270, ampliada sem suavização. No `main_qwop.py` a janela usa `pygame.SCALED` (o pygame escolhe o maior tamanho que cabe no monitor e converte o mouse sozinho; `event.pos` já vem em pixels do jogo). F11 alterna tela cheia, ESC sai dela.
 - Mockup feito no LibreSprite em 480x270: céu, arquibancada com plateia colorida, 5 faixas, linha de chegada, cerca embaixo.
 - O cavalo é feito de peças separadas, cada uma girada pelo código:
   - Sprites PNG (têm detalhe): corpo com pano/número, cabeça.

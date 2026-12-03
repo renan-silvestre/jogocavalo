@@ -10,6 +10,8 @@ Os cavalos andam com física de verdade (estilo QWOP): as pernas empurram o chã
 
 Dê dois cliques em **`JogoDoCavalo.exe`**, na pasta raiz do projeto.
 
+A janela se ajusta sozinha ao tamanho da tela. Se a parte de baixo ficar cortada (comum em notebook com zoom de tela), aperte **F11** para jogar em tela cheia.
+
 - Não precisa instalar Python nem nenhuma biblioteca: tudo (código, sprites e fontes) está dentro do `.exe`.
 - O arquivo funciona sozinho, então pode ser copiado para qualquer pasta, pen drive ou outro computador com Windows 64 bits.
 - Na primeira vez, o Windows pode mostrar o aviso "O Windows protegeu o computador". Isso é normal para programas feitos em casa: clique em **Mais informações** e depois em **Executar assim mesmo**.
@@ -42,6 +44,7 @@ Dê dois cliques em **`JogoDoCavalo.exe`**, na pasta raiz do projeto.
 | Corrida | **DESISTIR (R)**: termina a corrida e perde a aposta |
 | Corrida | **TERMINAR (R)**: aparece depois que o seu cavalo chega, e mostra o resultado sem esperar os outros |
 | Pódio | **NOVA CORRIDA** (ou R / ENTER) |
+| Qualquer tela | **F11** liga/desliga a tela cheia; **ESC** sai da tela cheia |
 
 A chance é de **5 pra 1**: se o seu cavalo chegar em 1º, você ganha 5 vezes o valor apostado.
 Cada corrida sorteia o tamanho da pista, a posição da ponte, os nomes e a aparência dos cavalos.

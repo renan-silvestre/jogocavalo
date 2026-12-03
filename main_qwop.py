@@ -12,7 +12,6 @@ import pymunk   # física (pip install pymunk)
 os.chdir(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))))
 
 WIDTH, HEIGHT = 480, 270   # mockup size
-SCALE = 3                  # 1440x810 na tela
 NOSE = 70   # distancia pra chegar no focinho do cavalo
 BRIDGE_LENGTH = 210   # comprimento da ponte (a posição é sorteada a cada corrida, no meio da pista)
 BOTTLENECK_SIZE = 2   # quantos cavalos cabem na ponte ao mesmo tempo
@@ -29,7 +28,10 @@ NAMES = [
 COLORS = [(60, 90, 230), (40, 180, 60), (230, 50, 80), (200, 160, 0), (190, 60, 200)]
 
 pygame.init()
-window = pygame.display.set_mode((WIDTH * SCALE, HEIGHT * SCALE))
+# SCALED: o pygame amplia a tela de 480x270 pro maior tamanho que cabe no monitor, sem borrar,
+# e já converte a posição do mouse pra coordenadas do jogo. F11 alterna a tela cheia.
+window = pygame.display.set_mode((WIDTH, HEIGHT), pygame.SCALED)
+pygame.display.set_caption("Jogo do Cavalo")
 screen = pygame.Surface((WIDTH, HEIGHT))   # draw here, at the small size
 clock = pygame.time.Clock()
 
@@ -669,7 +671,7 @@ running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.MOUSEBUTTONDOWN and state == "bet":
-            mouse = (event.pos[0] // SCALE, event.pos[1] // SCALE)   # a janela é 3x maior que a tela pequena
+            mouse = event.pos   # o modo SCALED já entrega a posição em pixels do jogo (480x270)
             typing = bet_box.collidepoint(mouse)
             for horse in horses:
                 if bet_arrow(horse).collidepoint(mouse):
@@ -681,7 +683,7 @@ while running:
                 start_race()
 
         elif event.type == pygame.MOUSEBUTTONDOWN and state == "race":
-            mouse = (event.pos[0] // SCALE, event.pos[1] // SCALE)
+            mouse = event.pos
             if restart_button().collidepoint(mouse):
                 race_button_action()
 
@@ -699,6 +701,11 @@ while running:
                     typing = False
             elif event.key == pygame.K_SPACE:
                 start_race()
+
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_F11:   # F11: liga/desliga tela cheia
+            pygame.display.toggle_fullscreen()
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE and pygame.display.is_fullscreen():   # ESC sai da tela cheia
+            pygame.display.toggle_fullscreen()
 
         if event.type == pygame.QUIT:
             running = False
@@ -814,8 +821,7 @@ while running:
         pygame.draw.rect(screen, (0, 0, 0), r, 2)
         draw_text("NOVA CORRIDA", font_medium, (255, 255, 255), r.center)
 
-    # scale the small screen up to the window size, without blurring
-    window.blit(pygame.transform.scale(screen, window.get_size()), (0, 0))
+    window.blit(screen, (0, 0))   # o modo SCALED amplia sozinho pro tamanho da janela
     pygame.display.flip()
     clock.tick(60)   # 60 fps
 
