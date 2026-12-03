@@ -51,6 +51,16 @@ FONT = "fonts/Silkscreen-Bold.ttf"   # fonte pixel (tamanhos múltiplos de 8 fic
 font_small = pygame.font.Font(FONT, 8)
 font_medium = pygame.font.Font(FONT, 16)
 font_big = pygame.font.Font(FONT, 32)
+font_huge = pygame.font.Font(FONT, 64)   # contagem 3, 2, 1, VAI!
+
+def draw_outlined(text, font, color, center, thickness=3):   # texto com contorno preto grosso (aparece em cima de qualquer cor)
+    outline = font.render(text, False, (0, 0, 0))
+    image = font.render(text, False, color)
+    rect = image.get_rect(center=center)
+    for dx in range(-thickness, thickness + 1):
+        for dy in range(-thickness, thickness + 1):
+            screen.blit(outline, rect.move(dx, dy))
+    screen.blit(image, rect)
 
 def draw_text(text, font, color, center):   # escreve um texto centralizado, com sombra preta
     shadow = font.render(text, False, (0, 0, 0))
@@ -393,7 +403,10 @@ money = 100
 bet = 10
 chosen = None        # cavalo escolhido pra apostar
 typing = False       # True quando a caixa da aposta foi clicada
-state = "bet"        # "bet" (tela de aposta) ou "race" (corrida)
+state = "bet"        # "bet" (tela de aposta), "countdown" (3, 2, 1, VAI!) ou "race" (corrida)
+COUNT_STEP = 700     # milissegundos de cada número da contagem
+countdown_start = 0  # quando a contagem começou
+go_time = -10000     # quando foi o "VAI!" (pra mostrar o texto um pouco)
 paid = False         # pra pagar a aposta só uma vez
 result_text = ""
 
@@ -498,11 +511,18 @@ def bet_arrow(horse):     # área clicável da seta "APOSTAR" na frente do caval
 def can_start():
     return chosen is not None and 0 < bet <= money
 
-def start_race():
-    global money, state
+def start_race():   # botão CORRER!: desconta a aposta e começa a contagem
+    global money, state, countdown_start
     if can_start():
         money -= bet
+        state = "countdown"
+        countdown_start = pygame.time.get_ticks()
+
+def update_countdown():   # chamada a cada frame; no "VAI!" abre o portão da largada
+    global state, go_time
+    if state == "countdown" and pygame.time.get_ticks() - countdown_start >= 3 * COUNT_STEP:
         state = "race"
+        go_time = pygame.time.get_ticks()
         start_gate.release(5) #5 vagas para as 5 threads
 
 def name_font(name, max_width):   # fonte grande se o nome couber, senão a pequena
@@ -744,12 +764,21 @@ while running:
     finished = list(podium)
     podium_lock.release()
 
+    update_countdown()
+
     if state == "bet":
         draw_bet_screen()
     else:
         hud = f"APOSTA: ${bet} NO {chosen.name}"
         draw_text(hud, font_small, (255, 255, 0), (4 + font_small.size(hud)[0] // 2, 260))   # alinhado à esquerda
-        if not race_over():   # botão pequeno durante a corrida
+
+        if state == "countdown":   # 3, 2, 1 grandão no meio da tela
+            number = 3 - (pygame.time.get_ticks() - countdown_start) // COUNT_STEP
+            draw_outlined(str(number), font_huge, (255, 255, 255), (WIDTH // 2, HEIGHT // 2))
+        elif pygame.time.get_ticks() - go_time < COUNT_STEP:   # "VAI!" logo depois da largada
+            draw_outlined("VAI!", font_huge, (255, 230, 0), (WIDTH // 2, HEIGHT // 2))
+
+        if state == "race" and not race_over():   # botão pequeno durante a corrida
             r = restart_button()
             if chosen in finished:   # seu cavalo já chegou: dá pra terminar sem perder o resultado
                 pygame.draw.rect(screen, (40, 140, 60), r)

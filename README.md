@@ -4,6 +4,8 @@ Corrida de cavalos com apostas, feita em Python para o Projeto N2 de **Sistemas 
 Cada cavalo é uma **thread**, e três **semáforos** controlam a largada, a ponte estreita e o pódio.
 Os cavalos andam com física de verdade (estilo QWOP): as pernas empurram o chão, e às vezes eles tropeçam e caem.
 
+> Inspirado no visual e na tela de apostas do [Horsey Game](https://store.steampowered.com/search/?term=Horsey%20Game) (Steam). O código e os sprites foram feitos para este trabalho.
+
 ## Jogar pelo executável (Windows)
 
 Dê dois cliques em **`JogoDoCavalo.exe`**, na pasta raiz do projeto.
@@ -36,7 +38,7 @@ Dê dois cliques em **`JogoDoCavalo.exe`**, na pasta raiz do projeto.
 |---|---|
 | Aposta | Clique em **APOSTAR** na frente de um cavalo para escolher em quem apostar |
 | Aposta | Use **+5 / +10 / +100**, ou clique na caixa do valor e digite a aposta |
-| Aposta | **CORRER!** (ou ESPAÇO) começa a corrida |
+| Aposta | **CORRER!** (ou ESPAÇO) começa a contagem **3, 2, 1, VAI!** |
 | Corrida | **DESISTIR (R)**: termina a corrida e perde a aposta |
 | Corrida | **TERMINAR (R)**: aparece depois que o seu cavalo chega, e mostra o resultado sem esperar os outros |
 | Pódio | **NOVA CORRIDA** (ou R / ENTER) |
@@ -48,7 +50,7 @@ Cada corrida sorteia o tamanho da pista, a posição da ponte, os nomes e a apar
 
 | Onde | Semáforo | O que faz |
 |---|---|---|
-| Largada | `Semaphore(0)` | Todas as threads esperam no `acquire()` até o "CORRER!" chamar `release(5)` |
+| Largada | `Semaphore(0)` | Todas as threads esperam no `acquire()` até o "VAI!" da contagem chamar `release(5)` |
 | Ponte (gargalo) | `Semaphore(BOTTLENECK_SIZE)` | Só cabem N cavalos na ponte; os outros esperam na fila (mostrada na tela) |
 | Pódio | `Semaphore(1)` | Exclusão mútua: só uma thread mexe na lista de chegada por vez |
 
@@ -67,6 +69,12 @@ versoes_antigas/     versões anteriores do jogo, guardadas como histórico
 ```
 
 As versões antigas usam caminhos como `sprites/...`, então devem ser rodadas a partir da pasta raiz, por exemplo `python versoes_antigas/main.py`.
+
+## Créditos
+
+- **Inspiração:** Horsey Game (Steam), no estilo visual (2D chapado, pixel art, cavalos empilhados nas raias) e no painel de apostas.
+- **Física desengonçada:** ideia vinda do jogo QWOP.
+- **Fonte:** Silkscreen, de Jason Kottke, sob a licença SIL Open Font License (`fonts/OFL-Silkscreen.txt`).
 
 ## Gerar o executável de novo
 
