@@ -4,3 +4,8 @@ CLAUDE.local.md
 # lixo do Code Runner e do Python
 tempCodeRunnerFile.*
 __pycache__/
+
+# arquivos gerados pelo PyInstaller (o .exe é grande, compartilhe por fora do git)
+build/
+dist/
+*.spec
